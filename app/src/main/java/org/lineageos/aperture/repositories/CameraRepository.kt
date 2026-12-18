@@ -60,6 +60,10 @@ class CameraRepository(
                         && cameraXCameraInfo.isInternalCameraAllowed()
             }
             .mapToCamera()
+            .sortedByDescending { camera ->
+                camera.cameraFacing == CameraFacing.BACK &&
+                    overlaysRepository.intrinsicZoomRatios[camera.cameraId] == 1f
+            }
     }
 
     val mainBackCamera by lazy {
