@@ -59,6 +59,9 @@
         <!-- No additional configuration is added by default. -->
     </string-array>
 
+    <!-- Pairs of independent camera IDs and their zoom ratios relative to the main lens. -->
+    <string-array name="config_intrinsicZoomRatios" />
+
     <!-- An array of triplets made of (camera ID, approximate zoom ratio, exact zoom ratio).
          These values will be added to the lens selector if one or more cameras uses the
          multi-camera API to let the user select which lens to use.

@@ -155,8 +155,13 @@ class LensSelectorLayout @JvmOverloads constructor(
     @Suppress("SetTextI18n")
     private fun updateButtonAttributes(button: Button, currentCamera: Boolean) {
         button.isSelected = currentCamera
-        val formattedZoomRatio = formatZoomRatio(buttonToApproximateZoomRatio[button]!!)
-        button.text = if (currentCamera) {
+        val ratio = buttonToApproximateZoomRatio.getValue(button)
+        val formattedZoomRatio = if (usesLogicalZoomRatio) {
+            formatZoomRatio(ratio)
+        } else {
+            LENS_RATIO_FORMATTER.format(ratio)
+        }
+        button.text = if (currentCamera || !usesLogicalZoomRatio) {
             "${formattedZoomRatio}×"
         } else {
             formattedZoomRatio
@@ -174,6 +179,7 @@ class LensSelectorLayout @JvmOverloads constructor(
     companion object {
         private val DECIMAL_FORMAT_SYMBOLS = DecimalFormatSymbols(Locale.US)
 
+        private val LENS_RATIO_FORMATTER = DecimalFormat("0.0", DECIMAL_FORMAT_SYMBOLS)
         private val ZOOM_RATIO_FORMATTER = DecimalFormat("0.#", DECIMAL_FORMAT_SYMBOLS)
         private val ZOOM_RATIO_FORMATTER_SUB_ONE = DecimalFormat(".#", DECIMAL_FORMAT_SYMBOLS)
     }

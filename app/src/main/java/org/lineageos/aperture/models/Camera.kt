@@ -37,6 +37,7 @@ import kotlin.reflect.safeCast
 )
 class Camera private constructor(
     cameraInfo: CameraInfo,
+    val intrinsicZoomRatio: Float,
     val logicalZoomRatios: SortedMap<Float, Float>,
     additionalVideoFrameRates: Map<Quality, Map<FrameRate, Boolean>>,
     val supportedExtensionModes: Set<Int>,
@@ -69,8 +70,6 @@ class Camera private constructor(
 
     val exposureCompensationRange =
         cameraInfo.exposureState.exposureCompensationRange.toClosedRange<Int>()
-
-    val intrinsicZoomRatio = cameraInfo.intrinsicZoomRatio
 
     private val imageCaptureCapabilities = ImageCapture.getImageCaptureCapabilities(cameraInfo)
 
@@ -298,6 +297,7 @@ class Camera private constructor(
 
             return Camera(
                 cameraXCameraInfo,
+                overlaysRepository.intrinsicZoomRatios[cameraId] ?: cameraXCameraInfo.intrinsicZoomRatio,
                 logicalZoomRatios,
                 additionalVideoFrameRates,
                 supportedExtensionModes,

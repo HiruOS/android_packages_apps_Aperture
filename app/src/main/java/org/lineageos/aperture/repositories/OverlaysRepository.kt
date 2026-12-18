@@ -102,6 +102,13 @@ class OverlaysRepository(private val context: Context) {
             }.toMap()
         }.toMap()
 
+    val intrinsicZoomRatios = buildMap<String, Float> {
+        getStringArray(R.array.config_intrinsicZoomRatios).asList().chunked(2).forEach { pair ->
+            val ratio = pair.getOrNull(1)?.toFloatOrNull() ?: return@forEach
+            if (ratio.isFinite() && ratio > 0f) put(pair[0], ratio)
+        }
+    }
+
     /**
      * @see R.array.config_logicalZoomRatios
      */
