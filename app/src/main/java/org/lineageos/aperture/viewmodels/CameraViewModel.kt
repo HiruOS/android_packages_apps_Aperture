@@ -1552,7 +1552,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
 
         ValueAnimator.ofFloat(
             zoomState.zoomRatio,
-            zoomRatio.coerceIn(zoomState.minZoomRatio, zoomState.maxZoomRatio)
+            zoomRatio.coerceIn(zoomState.minZoomRatio, maxOf(zoomState.maxZoomRatio, 30f))
         ).apply {
             addUpdateListener {
                 cameraController.setZoomRatio(it.animatedValue as Float)
